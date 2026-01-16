@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>KOPPEE + A U D E L I A — Merged</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Combined template — Koppee properties with Audelia visuals">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400&family=Roboto:wght@400;500;700&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (v6 for Audelia icons) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet (Koppee) -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Koppee customized Bootstrap stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <!-- Audelia custom styles -->
+    <link href="css/audelia.css" rel="stylesheet">
+
+    <style>
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            /* Hero section */
+            #hero h1 {
+                font-size: 3rem !important;
+            }
+            #hero p {
+                font-size: 1.2rem !important;
+            }
+            #hero .container-fluid {
+                padding: 20px !important;
+            }
+            #hero button {
+                padding: 12px 30px !important;
+                font-size: 1rem !important;
+            }
+
+            /* About section */
+            #about .container .grid {
+                grid-template-columns: 1fr !important;
+                gap: 30px !important;
+            }
+
+            /* Signature collection */
+            #signature .container .grid {
+                grid-template-columns: 1fr !important;
+                gap: 30px !important;
+            }
+
+            /* Navbar */
+            .navbar-nav {
+                text-align: center !important;
+            }
+
+            /* Floating cart */
+            .floating-cart {
+                right: 10px !important;
+                width: 60px !important;
+            }
+            .cart-content {
+                width: 300px !important;
+            }
+
+            /* General */
+            .section-padding {
+                padding: 40px 20px !important;
+            }
+            h2 {
+                font-size: 2rem !important;
+            }
+            .signature-card img {
+                height: 200px !important;
+            }
+        }
+
+        @media (max-width: 1024px) and (min-width: 769px) {
+            /* Tablet */
+            #signature .container .grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            #hero h1 {
+                font-size: 4rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts">
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+        <div class="heart">♥</div>
+    </div>
+
+    <!-- Floating Cart -->
+    <div class="floating-cart" id="floatingCart">
+        <button class="cart-toggle" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <div class="cart-content" id="cartContent">
+            <div class="cart-header">
+                <h4>Votre Panier</h4>
+                <button class="cart-close" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Votre panier est vide</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: <span id="cartTotal">0 FCFA</span></strong>
+                </div>
+                <a href="#contact"><button class="commander-btn" onclick="commanderPanier()"> to order</button></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEBUT DE L'ENTÊTE -->
+    <div class="container-fluid p-0 nav-bar">
+        <nav class="navbar navbar-expand-lg bg-none navbar-dark py-3">
+            <a href="index.html" class="navbar-brand px-lg-4 m-0">
+                <h1 class="m-0 display-4 text-uppercase text-white"></h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <div class="navbar-nav ml-auto p-4">
+                    <a href="#hero" class="nav-item nav-link active">Home</a>
+                    <a href="#about" class="nav-item nav-link">About</a>
+                    <a href="#products" class="nav-item nav-link">Products</a>
+                    <a href="#menu" class="nav-item nav-link">Menu</a>
+                    <a href="#contact" class="nav-item nav-link">Commander</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!--FIN DE L'ENTÊTE -->
+
+    <!-- DEBUT DU PETIT ESPACE APRES L'ENTÊTE -->
+    <section id="hero" class="audelia container-fluid p-0" style="background: linear-gradient(135deg, #dc8e9b 0%, #f4a7b7 30%, #f8c2c4 60%, #fce4ec 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; color: white; overflow: hidden;">
+        <!-- Decorative Elements -->
+        <div class="decorative-circle"></div>
+        <div class="decorative-circle"></div>
+        <div class="decorative-circle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <!-- Romantic Hearts -->
+        <div class="romantic-heart" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="romantic-heart" style="top: 20%; right: 15%; animation-delay: 1s;"></div>
+        <div class="romantic-heart" style="bottom: 25%; left: 20%; animation-delay: 2s;"></div>
+        <div class="romantic-heart" style="top: 15%; right: 10%; animation-delay: 0.5s;"></div>
+        <div class="romantic-heart" style="bottom: 30%; right: 20%; animation-delay: 1.5s;"></div>
+
+        <video autoplay muted loop style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; z-index: 1;" src="video 1.mp4"></video>
+        <div style="position: relative; z-index: 2; text-align: center; color: white; backdrop-filter: blur(5px); background: rgba(255,255,255,0.1); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 700; margin-bottom: 20px; text-shadow: 0 0 30px rgba(0,0,0,0.3); animation: gradientShift 3s ease-in-out infinite; background: linear-gradient(45deg, #fff, var(--gold), #fff); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">B O X &nbsp; G O U R M A N D E</h1>
+            <p style="font-family: 'Inter', sans-serif; font-size: 1.5rem; margin-bottom: 30px; letter-spacing: 3px; text-shadow: 0 0 20px rgba(0,0,0,0.3); color: rgba(255,255,255,0.9);">Artisan Chocolates & Pâtisserie pour Saint Valentin 💕</p>
+            <a href="#signature" style="text-decoration: none;"><button style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); color: var(--cocoa-dark); padding: 18px 45px; border: none; font-weight: bold; cursor: pointer; font-size: 1.2rem; border-radius: 15px; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 8px 32px rgba(212,175,55,0.4); animation: glow 2s ease-in-out infinite; transform-origin: center; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);" onmouseover="this.style.transform='scale(1.15)'; this.style.boxShadow='0 20px 60px rgba(139,21,56,0.4), 0 0 40px rgba(212,175,55,0.8), 0 0 80px rgba(255,215,0,0.6)'; this.style.color='white'; this.style.background='linear-gradient(135deg, var(--gold), #FFD700)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 8px 32px rgba(212,175,55,0.4)'; this.style.color='var(--cocoa-dark)'; this.style.background='linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%)'">Explorer la Collection Romantique</button></a>
+        </div>
+    </section>
+    <!-- FIN DU PETIT ESPACE APRES L'ENTÊTE -->
+
+
+    <!--DEBUT DE  LA PARTIE :NOTRE HISTOIRE -->
+    <section id="about" class="audelia section-padding" style="background: linear-gradient(135deg, #FAF6F2 0%, rgba(248,187,208,0.1) 50%, #FAF6F2 100%); animation: slideInUp 0.8s ease-out; position: relative; overflow: hidden;">
+        <div class="decorative-circle" style="width: 120px; height: 120px; top: 15%; right: 5%; opacity: 0.05;"></div>
+        <div class="decorative-circle" style="width: 80px; height: 80px; bottom: 20%; left: 8%; opacity: 0.08;"></div>
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--cocoa-dark); margin-bottom: 10px; text-shadow: 0 2px 10px rgba(139,21,56,0.1);">Our Artisan Story</h2>
+                <div style="width: 80px; height: 4px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%); margin: 20px auto; border-radius: 2px;"></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+                <div style="background: rgba(255,255,255,0.8); padding: 30px; border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid var(--glass-border); box-shadow: 0 8px 32px rgba(139,21,56,0.1);">
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--cocoa-dark); margin-bottom: 20px;">Passionnée par le chocolat depuis son enfance, Audelia a perfectionné son art auprès des meilleurs maîtres chocolatiers de Côte d'Ivoire .</p>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--cocoa-dark); margin-bottom: 20px;">Son atelier, niché au cœur de la campagne ivoirienne, est le lieu où elle transforme des fèves de cacao sélectionnées avec soin en créations d'exception. Chaque pièce est façonnée à la main, avec une attention particulière portée aux textures, aux saveurs et à l'esthétique.</p>
+                </div>
+                <div style="text-align: center;">
+                    <img src="Audelia-About.jpg" alt="Our Artisans" style="max-width: 100%; border-radius: 20px; box-shadow: 0 15px 40px rgba(173,20,87,0.2); transition: all 0.4s ease;" onmouseover="this.style.transform='scale(1.05) rotate(1deg)'" onmouseout="this.style.transform='scale(1) rotate(0deg)'">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FIN DE LA PARTIE :NOTRE HISTOIRE -->
+
+
+    <!-- DEBUT DE LA PARTIE SIGNATURE COLLECTION -->
+    <section id="signature" class="audelia section-padding" style="background: linear-gradient(135deg, #fff 0%, rgba(248,187,208,0.05) 50%, #fff 100%); animation: slideInUp 0.8s ease-out; position: relative; overflow: hidden;">
+        <div class="decorative-circle" style="width: 150px; height: 150px; top: 10%; left: 10%; opacity: 0.03;"></div>
+        <div class="decorative-circle" style="width: 100px; height: 100px; bottom: 15%; right: 8%; opacity: 0.05;"></div>
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--cocoa-dark); margin-bottom: 10px; text-shadow: 0 2px 15px rgba(139,21,56,0.1); background: linear-gradient(45deg, var(--cocoa-dark), var(--deep-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Signature Collection</h2>
+                <div style="width: 100px; height: 5px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%); margin: 20px auto; border-radius: 3px;"></div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 50px;">
+                <div class="signature-card">
+                    <img src="WhatsApp Image 2026-01-13 at 10.22.44.jpeg" alt="Crunchy" style="max-width: 100%; height: 250px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; transition: all 0.5s ease; box-shadow: 0 8px 25px rgba(139,21,56,0.1);">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--cocoa-dark); font-size: 1.5rem; margin-bottom: 10px;">Crunchy Delight</h3>
+                    <p style="color: var(--cocoa-dark); font-size: 0.95rem; line-height: 1.6;">Chocolat noir avec éclats de cacahuète et caramel croquant.</p>
+                    <div class="product-price" style="font-size: 1.4rem; font-weight: bold; color: var(--caramel); margin-bottom: 15px;">15 000 FCFA</div>
+                    <div class="product-buttons" style="display: flex; gap: 10px; justify-content: center;">
+                        <button class="add-to-cart-btn" onclick="addToCart('Crunchy Delight', 15000)">
+                            <i class="fas fa-cart-plus"></i> Ajouter au panier
+                        </button>
+                        <button class="order-now-btn" onclick="orderNow('Crunchy Delight - 15 000 FCFA')">
+                            <i class="fab fa-whatsapp"></i> Commander le produit
+                        </button>
+                    </div>
+                </div>
+                <div class="signature-card">
+                    <img src="image.jpeg" alt="Nem" style="max-width: 100%; height: 250px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; transition: all 0.5s ease; box-shadow: 0 8px 25px rgba(139,21,56,0.1);">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--cocoa-dark); font-size: 1.5rem; margin-bottom: 10px;">Nem Croustillant</h3>
+                    <p style="color: var(--cocoa-dark); font-size: 0.95rem; line-height: 1.6;">Beignet croustillant au chocolat blanc et ganache cacao.</p>
+                    <div class="product-price" style="font-size: 1.4rem; font-weight: bold; color: var(--caramel); margin-bottom: 15px;">12 000 FCFA</div>
+                    <div class="product-buttons" style="display: flex; gap: 10px; justify-content: center;">
+                        <button class="add-to-cart-btn" onclick="addToCart('Nem Croustillant', 12000)">
+                            <i class="fas fa-cart-plus"></i> Ajouter au panier
+                        </button>
+                        <button class="order-now-btn" onclick="orderNow('Nem Croustillant - 12 000 FCFA')">
+                            <i class="fab fa-whatsapp"></i> Commander le produit
+                        </button>
+                    </div>
+                </div>
+                <div class="signature-card">
+                    <img src="image 2.jpeg" alt="Pastelle" style="max-width: 100%; height: 250px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; transition: all 0.5s ease; box-shadow: 0 8px 25px rgba(139,21,56,0.1);">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--cocoa-dark); font-size: 1.5rem; margin-bottom: 10px;">Pastelle Sucrée</h3>
+                    <p style="color: var(--cocoa-dark); font-size: 0.95rem; line-height: 1.6;">Pâtisserie délicate avec noisettes et miel caramélisé.</p>
+                    <div class="product-price" style="font-size: 1.4rem; font-weight: bold; color: var(--caramel); margin-bottom: 15px;">14 000 FCFA</div>
+                    <div class="product-buttons" style="display: flex; gap: 10px; justify-content: center;">
+                        <button class="add-to-cart-btn" onclick="addToCart('Pastelle Sucrée', 14000)">
+                            <i class="fas fa-cart-plus"></i> Ajouter au panier
+                        </button>
+                        <button class="order-now-btn" onclick="orderNow('Pastelle Sucrée - 14 000 FCFA')">
+                            <i class="fab fa-whatsapp"></i> Commander le produit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FIN DE LA PARTIE SIGNATURE COLLECTION -->
+
+    <!-- Products Start -->
+    
+    <section id="products" class="audelia section-padding" style="background: linear-gradient(135deg, #fff 0%, rgba(248,187,208,0.03) 50%, #fff 100%); animation: slideInUp 0.8s ease-out; position: relative; overflow: hidden;">
+        <div class="decorative-circle" style="width: 130px; height: 130px; top: 20%; right: 12%; opacity: 0.04;"></div>
+        <div class="decorative-circle" style="width: 90px; height: 90px; bottom: 25%; left: 5%; opacity: 0.06;"></div>
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--cocoa-dark); margin-bottom: 10px; text-shadow: 0 2px 15px rgba(139,21,56,0.1); background: linear-gradient(45deg, var(--cocoa-dark), var(--deep-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Ours Products</h2>
+                <div style="width: 100px; height: 5px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%); margin: 20px auto; border-radius: 3px;"></div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 50px;">
+                <div class="product-card">
+                    <img src="WhatsApp Image 2026-01-13 at 10.22.44.jpeg" alt="Crunchy" style="max-width: 100%; height: 250px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; transition: all 0.5s ease; box-shadow: 0 8px 25px rgba(139,21,56,0.1);">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--cocoa-dark); font-size: 1.5rem; margin-bottom: 10px;">Crunchy Delight</h3>
+                    <p style="color: var(--cocoa-dark); font-size: 0.95rem; line-height: 1.6;">Chocolat noir avec éclats de cacahuète et caramel croquant.</p>
+                    <div class="product-price" style="font-size: 1.4rem; font-weight: bold; color: var(--caramel); margin-bottom: 15px;">15 000 FCFA</div>
+                    <div class="product-buttons" style="display: flex; gap: 10px; justify-content: center;">
+                        <button class="add-to-cart-btn" onclick="addToCart('Crunchy Delight', 15000)">
+                            <i class="fas fa-cart-plus"></i> Ajouter au panier
+                        </button>
+                        <button class="order-now-btn" onclick="orderNow('Crunchy Delight - 15 000 FCFA')">
+                            <i class="fab fa-whatsapp"></i> Commander le produit
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="image.jpeg" alt="Nem" style="max-width: 100%; height: 250px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; transition: all 0.5s ease; box-shadow: 0 8px 25px rgba(139,21,56,0.1);">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--cocoa-dark); font-size: 1.5rem; margin-bottom: 10px;">Nem Croustillant</h3>
+                    <p style="color: var(--cocoa-dark); font-size: 0.95rem; line-height: 1.6;">Beignet croustillant au chocolat blanc et ganache cacao.</p>
+                    <div class="product-price" style="font-size: 1.4rem; font-weight: bold; color: var(--caramel); margin-bottom: 15px;">12 000 FCFA</div>
+                    <div class="product-buttons" style="display: flex; gap: 10px; justify-content: center;">
+                        <button class="add-to-cart-btn" onclick="addToCart('Nem Croustillant', 12000)">
+                            <i class="fas fa-cart-plus"></i> Ajouter au panier
+                        </button>
+                        <button class="order-now-btn" onclick="orderNow('Nem Croustillant - 12 000 FCFA')">
+                            <i class="fab fa-whatsapp"></i> Commander le produit
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="image 2.jpeg" alt="Pastelle" style="max-width: 100%; height: 250px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; transition: all 0.5s ease; box-shadow: 0 8px 25px rgba(139,21,56,0.1);">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--cocoa-dark); font-size: 1.5rem; margin-bottom: 10px;">Pastelle Sucrée</h3>
+                    <p style="color: var(--cocoa-dark); font-size: 0.95rem; line-height: 1.6;">Pâtisserie délicate avec noisettes et miel caramélisé.</p>
+                    <div class="product-price" style="font-size: 1.4rem; font-weight: bold; color: var(--caramel); margin-bottom: 15px;">14 000 FCFA</div>
+                    <div class="product-buttons" style="display: flex; gap: 10px; justify-content: center;">
+                        <button class="add-to-cart-btn" onclick="addToCart('Pastelle Sucrée', 14000)">
+                            <i class="fas fa-cart-plus"></i> Ajouter au panier
+                        </button>
+                        <button class="order-now-btn" onclick="orderNow('Pastelle Sucrée - 14 000 FCFA')">
+                            <i class="fab fa-whatsapp"></i> Commander le produit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+
+    <!-- Products End -->
+
+
+    <!-- Menu Audelia Start -->
+    <section id="menu" class="audelia section-padding" style="background: white;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--cocoa-dark); margin-bottom: 10px;">Menu Gastronomique</h2>
+                <div style="width: 80px; height: 4px; background: var(--gold); margin: 20px auto;"></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px;">
+                <div>
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--cocoa-dark); font-size: 1.5rem; margin-bottom: 30px;">Chocolats & Confiseries</h3>
+                    <div style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid rgba(173,20,87,0.2);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <h4 style="color: var(--cocoa-dark); margin: 0;">Truffe Noire</h4>
+                            <span style="color: var(--caramel); font-weight: bold;">15 000 FCFA</span>
+                        </div>
+                        <p style="color: #999; font-size: 0.9rem; margin: 0;">Ganache au chocolat noir 70%, cacao premium</p>
+                    </div>
+                    <div style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid rgba(173,20,87,0.2);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <h4 style="color: var(--cocoa-dark); margin: 0;">Pralinés Assortis</h4>
+                            <span style="color: var(--caramel); font-weight: bold;">18 000 FCFA</span>
+                        </div>
+                        <p style="color: #999; font-size: 0.9rem; margin: 0;">Selection de 6 pralinés artisanaux</p>
+                    </div>
+                    <div style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid rgba(173,20,87,0.2);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <h4 style="color: var(--cocoa-dark); margin: 0;">Caramel Fleur de Sel</h4>
+                            <span style="color: var(--caramel); font-weight: bold;">12 000 FCFA</span>
+                        </div>
+                        <p style="color: #999; font-size: 0.9rem; margin: 0;">Caramel artisanal enrobé de chocolat</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--cocoa-dark); font-size: 1.5rem; margin-bottom: 30px;">Pâtisseries</h3>
+                    <div style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid rgba(173,20,87,0.2);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <h4 style="color: var(--cocoa-dark); margin: 0;">Mille-Feuille</h4>
+                            <span style="color: var(--caramel); font-weight: bold;">8 000 FCFA</span>
+                        </div>
+                        <p style="color: #999; font-size: 0.9rem; margin: 0;">Pâte feuilletée croustillante, crème vanille</p>
+                    </div>
+                    <div style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid rgba(173,20,87,0.2);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <h4 style="color: var(--cocoa-dark); margin: 0;">Éclair Chocolat</h4>
+                            <span style="color: var(--caramel); font-weight: bold;">7 000 FCFA</span>
+                        </div>
+                        <p style="color: #999; font-size: 0.9rem; margin: 0;">Pâte à choux, ganache, glaçage lustré</p>
+                    </div>
+                    <div style="margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid rgba(173,20,87,0.2);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <h4 style="color: var(--cocoa-dark); margin: 0;">Tarte Aux Fruits</h4>
+                            <span style="color: var(--caramel); font-weight: bold;">9 000 FCFA</span>
+                        </div>
+                        <p style="color: #999; font-size: 0.9rem; margin: 0;">Fruits frais, crème légère, sablé breton</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Menu Audelia End -->
+
+
+    <!-- Contact Audelia Start -->
+    <div id="contact" class="container-fluid my-5" style="background: linear-gradient(135deg, rgba(196,30,58,0.1) 0%, rgba(255,23,68,0.1) 50%, rgba(248,187,208,0.15) 100%); position: relative; overflow: hidden;">
+        <div class="decorative-circle" style="width: 200px; height: 200px; top: 10%; left: 5%; opacity: 0.03;"></div>
+        <div class="decorative-circle" style="width: 150px; height: 150px; bottom: 10%; right: 8%; opacity: 0.05;"></div>
+        <div class="container">
+            <div style="padding: 60px 0; text-align: center;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--cocoa-dark); margin-bottom: 10px; text-shadow: 0 2px 15px rgba(139,21,56,0.1); background: linear-gradient(45deg, var(--cocoa-dark), var(--deep-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Passer une Commande</h2>
+                <div style="width: 120px; height: 5px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%); margin: 20px auto; border-radius: 3px;"></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding-bottom: 60px;">
+                <div style="background: rgba(255,255,255,0.9); padding: 40px; border-radius: 25px; backdrop-filter: blur(15px); border: 1px solid var(--glass-border); box-shadow: 0 15px 40px rgba(139,21,56,0.1);">
+                    <h3 style="color: var(--cocoa-dark); margin-bottom: 30px; font-family: 'Playfair Display', serif; font-size: 1.8rem; text-align: center;">Infos de Contact</h3>
+                    <p style="color: var(--cocoa-dark); margin-bottom: 15px; font-size: 1.1rem;"><strong>📍 Adresse:</strong> 123 Rue de la Pâtisserie, Cocody</p>
+                    <p style="color: var(--cocoa-dark); margin-bottom: 15px; font-size: 1.1rem;"><strong>📞 Téléphone:</strong> +225 05095665965</p>
+                    <p style="color: var(--cocoa-dark); margin-bottom: 15px; font-size: 1.1rem;"><strong>✉️ Email:</strong> contact@audelia.fr</p>
+                    <p style="color: var(--cocoa-dark); margin-bottom: 15px; font-size: 1.1rem;"><strong>🕒 Horaires:</strong> Lun-Ven 9h-18h, Sam 10h-17h</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.9); padding: 40px; border-radius: 25px; backdrop-filter: blur(15px); border: 1px solid var(--glass-border); box-shadow: 0 15px 40px rgba(139,21,56,0.1);">
+                    <h3 style="color: var(--cocoa-dark); margin-bottom: 30px; font-family: 'Playfair Display', serif; font-size: 1.8rem; text-align: center;">Passer une Commande</h3>
+
+                    <!-- Cart Summary (shown when cart has items) -->
+                    <div id="cartSummary" style="display: none; background: rgba(139,21,56,0.05); padding: 15px; border-radius: 15px; margin-bottom: 20px; border: 1px solid rgba(139,21,56,0.1);">
+                        <h4 style="color: var(--cocoa-dark); margin-bottom: 10px; font-size: 1.1rem;">🛒 Votre Panier</h4>
+                        <div id="cartSummaryItems" style="margin-bottom: 10px;"></div>
+                        <div id="cartSummaryTotal" style="font-weight: bold; color: var(--cocoa-dark);"></div>
+                    </div>
+
+                    <form id="commandeForm">
+                        <input type="text" id="nom" placeholder="Votre Nom"
+                            style="width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid rgba(139,21,56,0.3); border-radius: 12px; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); font-size: 1rem; transition: all 0.3s ease;"
+                            required>
+
+                        <input type="tel" id="telephone" placeholder="Votre Téléphone"
+                            style="width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid rgba(139,21,56,0.3); border-radius: 12px; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); font-size: 1rem; transition: all 0.3s ease;"
+                            required>
+
+                        <!-- Product selection removed: store selected product in hidden input -->
+                        <div id="productSelectionPlaceholder" style="margin-bottom:20px;">
+                            <input type="hidden" id="selectedProduct" value="">
+                            <div id="selectedProductDisplay" style="color: var(--cocoa-dark); margin-bottom: 10px; display: none; background: rgba(139,21,56,0.05); padding: 10px; border-radius: 8px; border: 1px solid rgba(139,21,56,0.1);"></div>
+                        </div>
+
+                        <textarea id="localisation" placeholder="Votre localisation (Commune, quartier, rue...)"
+                            style="width: 100%; padding: 15px; margin-bottom: 25px; border: 1px solid rgba(139,21,56,0.3); border-radius: 12px; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); height: 100px; resize: none; font-size: 1rem; transition: all 0.3s ease;"
+                            required></textarea>
+
+                        <button type="submit"
+                            style="background: linear-gradient(135deg, var(--cocoa-dark) 0%, var(--cocoa-medium) 100%); color: white; padding: 18px 50px; border: none; cursor: pointer; border-radius: 15px; font-weight: bold; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 8px 32px rgba(139,21,56,0.4); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); transform-origin: center; font-size: 1.1rem;" onmouseover="this.style.transform='scale(1.15)'; this.style.boxShadow='0 15px 40px rgba(139,21,56,0.35), 0 0 20px rgba(139,21,56,0.4)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 8px 32px rgba(139,21,56,0.4)'">
+                            <span id="orderButtonText">Passer la commande</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Contact Audelia End -->
+
+
+    <!-- Footer Audelia Start - Saint Valentin Theme -->
+    <footer class="audelia" style="background: linear-gradient(135deg, var(--cocoa-dark) 0%, var(--cocoa-medium) 50%, #722F37 100%); color: white; padding: 60px 0 20px;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div>
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 20px; color: white;">A U D E L I A</h3>
+                    <p style="line-height: 1.8; font-size: 1rem; color: rgba(255,255,255,0.95);">Créateurs de moments sucrés depuis 2024. Artisanat français au service du goût.</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <a href="#" style="color: white; text-decoration: none; transition: color 0.3s; font-size: 1.1rem;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: white; text-decoration: none; transition: color 0.3s; font-size: 1.1rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; text-decoration: none; transition: color 0.3s; font-size: 1.1rem;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; color: white;">Navigation</h4>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 10px;"><a href="#hero" style="color: rgba(255,255,255,0.95); text-decoration: none; transition: all 0.3s; font-size: 1rem;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.95)'">Accueil</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#about" style="color: rgba(255,255,255,0.95); text-decoration: none; transition: all 0.3s; font-size: 1rem;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.95)'">Notre Histoire</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#products" style="color: rgba(255,255,255,0.95); text-decoration: none; transition: all 0.3s; font-size: 1rem;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.95)'">Produits</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#menu" style="color: rgba(255,255,255,0.95); text-decoration: none; transition: all 0.3s; font-size: 1rem;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.95)'">Menu</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; color: white;">Infos</h4>
+                    <p style="margin: 0 0 10px 0; font-size: 1rem; color: rgba(255,255,255,0.95);"><strong>Tél:</strong> +225 05095665965</p>
+                    <p style="margin: 0 0 10px 0; font-size: 1rem; color: rgba(255,255,255,0.95);"><strong>Email:</strong> contact@audelia.fr</p>
+                    <p style="margin: 0; font-size: 1rem; color: rgba(255,255,255,0.95);"><strong>Adresse:</strong> 123 Rue de la Pâtisserie, Cocody</p>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 20px; font-weight: bold; color: white;">Horaires</h4>
+                    <p style="margin: 0 0 5px 0; font-size: 1rem; color: rgba(255,255,255,0.95);"><strong>Lun-Ven:</strong> 9h - 18h</p>
+                    <p style="margin: 0 0 5px 0; font-size: 1rem; color: rgba(255,255,255,0.95);"><strong>Samedi:</strong> 10h - 17h</p>
+                    <p style="margin: 0; font-size: 1rem; color: rgba(255,255,255,0.95);"><strong>Dimanche:</strong> Fermé</p>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+                <p style="margin: 0; font-size: 1rem; color: rgba(255,255,255,0.95);">© 2024 Audelia Artisan Chocolates. Tous droits réservés. | Designed with ❤️</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Audelia End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Contact Javascript File -->
+    <script src="mail/jqBootstrapValidation.min.js"></script>
+    <script src="mail/contact.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <!-- Navigation Script -->
+    <script>
+        // Smooth Scroll Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('#navbarCollapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+    </script>
+
+    <!-- Shopping Cart JavaScript -->
+    <script>
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('audeliaCart')) || [];
+
+        function addToCart(productName, price) {
+            const existingItem = cart.find(item => item.name === productName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            saveCart();
+            updateCartDisplay();
+            showCartNotification(productName);
+        }
+
+        function removeFromCart(productName) {
+            cart = cart.filter(item => item.name !== productName);
+            saveCart();
+            updateCartDisplay();
+        }
+
+        function updateQuantity(productName, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(productName);
+                return;
+            }
+            
+            const item = cart.find(item => item.name === productName);
+            if (item) {
+                item.quantity = newQuantity;
+                saveCart();
+                updateCartDisplay();
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('audeliaCart', JSON.stringify(cart));
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartSummary = document.getElementById('cartSummary');
+            const cartSummaryItems = document.getElementById('cartSummaryItems');
+            const cartSummaryTotal = document.getElementById('cartSummaryTotal');
+            const productSelection = document.getElementById('productSelection');
+            const selectedProductDisplay = document.getElementById('selectedProductDisplay');
+            const orderButtonText = document.getElementById('orderButtonText');
+            
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Votre panier est vide</p>';
+                cartTotal.textContent = '0 FCFA';
+                cartSummary.style.display = 'none';
+                if (productSelection) productSelection.style.display = 'block';
+                if (selectedProductDisplay) {
+                    const sel = document.getElementById('selectedProduct');
+                    selectedProductDisplay.style.display = (sel && sel.value) ? 'block' : 'none';
+                }
+                orderButtonText.textContent = 'Passer la commande';
+                return;
+            }
+            
+            let itemsHTML = '';
+            let summaryItemsHtml = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                itemsHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">${item.price.toLocaleString()} FCFA × ${item.quantity}</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button onclick="event.stopPropagation(); updateQuantity('${item.name}', ${item.quantity - 1})">-</button>
+                            <span class="cart-item-quantity">${item.quantity}</span>
+                            <button onclick="event.stopPropagation(); updateQuantity('${item.name}', ${item.quantity + 1})">+</button>
+                            <button class="cart-item-remove" onclick="event.stopPropagation(); removeFromCart('${item.name}')">×</button>
+                        </div>
+                    </div>
+                `;
+
+                summaryItemsHtml += `<div>• ${item.quantity}x ${item.name} (${item.price.toLocaleString()} FCFA)</div>`;
+            });
+            
+            cartItems.innerHTML = itemsHTML;
+            cartTotal.textContent = total.toLocaleString() + ' FCFA';
+
+            // Update cart summary in order form
+            cartSummary.style.display = 'block';
+            cartSummaryItems.innerHTML = summaryItemsHtml;
+            cartSummaryTotal.innerHTML = `<strong>Total: ${total.toLocaleString()} FCFA</strong>`;
+            if (productSelection) productSelection.style.display = 'none';
+            if (document.getElementById('selectedProductDisplay')) document.getElementById('selectedProductDisplay').style.display = 'none';
+            orderButtonText.textContent = 'Commander le panier';
+        }
+
+        function toggleCart() {
+            const cartContent = document.getElementById('cartContent');
+            cartContent.style.display = cartContent.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function orderNow(productInfo) {
+            // Scroll to contact form
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+
+            // Store selected product in hidden input and show display text
+            const selectedInput = document.getElementById('selectedProduct');
+            if (selectedInput) selectedInput.value = productInfo;
+            const display = document.getElementById('selectedProductDisplay');
+            if (display) {
+                display.textContent = 'Produit sélectionné : ' + productInfo;
+                display.style.display = 'block';
+            }
+
+            // Show a short notification
+            showCartNotification(`🛒 "${productInfo.split(' - ')[0]}" sélectionné !`);
+        }        function commanderPanier() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide !');
+                return;
+            }
+            
+            // Scroll to contact form
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            
+            // Create cart summary for WhatsApp message
+            const cartSummary = cart.map(item => `${item.quantity}x ${item.name} (${item.price.toLocaleString()} FCFA)`).join(', ');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // We no longer use a select or quantity in the form for cart orders.
+            // Show success message
+            alert(`Votre panier a été transféré dans le formulaire de commande !\n\nArticles : ${cartSummary}\nTotal : ${total.toLocaleString()} FCFA\n\nVeuillez maintenant remplir vos coordonnées.`);
+            
+            toggleCart();
+        }
+
+        function showCartNotification(productName) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'cart-notification';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-check-circle"></i>
+                    ${productName} ajouté au panier !
+                </div>
+            `;
+            
+            // Add styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--cocoa-dark);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 1001;
+                animation: slideInRight 0.3s ease-out;
+                font-family: 'Inter', sans-serif;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-in';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize cart on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+        });
+
+        // Close cart when clicking outside
+        document.addEventListener('click', function(event) {
+            const cart = document.getElementById('floatingCart');
+            const cartContent = document.getElementById('cartContent');
+            
+            if (!cart.contains(event.target)) {
+                cartContent.style.display = 'none';
+            }
+        });
+    </script>
+
+    <script>
+    document.getElementById("commandeForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const nom = document.getElementById("nom").value;
+        const telephone = document.getElementById("telephone").value;
+        const localisation = document.getElementById("localisation").value;
+
+        let message = `Bonjour 👋
+Je suis ${nom}.
+📞 Mon numéro : ${telephone}
+📍 Localisation : ${localisation}
+
+`;
+
+        // Check if we have cart items
+        if (cart.length > 0) {
+            const cartSummary = cart.map(item => `• ${item.quantity}x ${item.name} (${item.price.toLocaleString()} FCFA)`).join('\n');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `🛒 Ma commande :\n${cartSummary}\n💰 Total : ${total.toLocaleString()} FCFA`;
+        } else {
+            // Single product order (no dropdown/quantity): use selectedProduct
+            const produit = document.getElementById("selectedProduct").value;
+            if (produit) {
+                message += `Je souhaite commander ${produit}.`;
+            } else {
+                message += `Je souhaite commander un produit.`;
+            }
+        }
+
+        message += `\n\nMerci 🙏`;
+
+        const numeroWhatsApp = "2250506224455"; // Numéro du propriétaire
+        const url = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
+
+        window.open(url, "_blank");
+    });
+    </script>
+</body>
+
+</html>
